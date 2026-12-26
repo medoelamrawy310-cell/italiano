@@ -1,0 +1,20 @@
+name: unpack
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/unpack.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -o /tmp/b.json https://raw.githubusercontent.com/medoelamrawy310-cell/riyad-elsalehin/main/000-UPLOAD-THIS.json
+          python3 -c "import json,base64; s=json.load(open('/tmp/b.json'))['sites']['italiano']; [open(n,'wb').write(base64.b64decode(s[n])) for n in ('index.html','og.jpg')]"
+          git add index.html og.jpg
+          git config user.name "site-setup"
+          git config user.email "site-setup@users.noreply.github.com"
+          git commit -m "Unpack site files"
+          git push
